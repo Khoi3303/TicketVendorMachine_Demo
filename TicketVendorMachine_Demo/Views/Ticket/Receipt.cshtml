@@ -1,0 +1,23 @@
+﻿@model TicketVendorMachine_Demo.Models.TicketTransaction
+@{
+    ViewData["Title"] = "In Vé";
+}
+
+<div class="card mt-5" style="max-width: 400px; margin: auto; border: 2px dashed #333;">
+    <div class="card-body text-center">
+        <h3>🚇 VÉ METRO</h3>
+        <hr />
+        <p class="mb-1"><b>Mã vé:</b> #@Model.Id</p>
+        <p class="mb-1"><b>Điểm đến:</b> @Model.Destination</p>
+        <p class="mb-1"><b>Giá tiền:</b> @Model.Price.ToString("N0") VND</p>
+        <p class="mb-1"><b>Thanh toán:</b> @Model.PaymentMethod</p>
+        <p class="mb-1"><b>Thời gian:</b> @Model.TransactionDate.ToString("dd/MM/yyyy HH:mm:ss")</p>
+        <hr />
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Ticket-@Model.Id" alt="QR Code" />
+        <p class="mt-2"><small>Quét mã này qua cổng kiểm soát</small></p>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a asp-action="Index" class="btn btn-success">Mua vé mới</a>
+</div>

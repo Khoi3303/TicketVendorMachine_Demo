@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Mua Vé Metro";
+}
+
+<h2 class="text-center mt-4">MUA VÉ METRO BẾN THÀNH</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6 card p-4 shadow">
+        <form asp-action="ProcessPayment" method="post">
+            <div class="form-group mb-3">
+                <label><b>1. Chọn Trạm Đến:</b></label>
+                <select name="destination" id="destination" class="form-control" onchange="updatePrice()">
+                    <option value="Suối Tiên" data-price="15000">Suối Tiên</option>
+                    <option value="Thảo Điền" data-price="12000">Thảo Điền</option>
+                    <option value="Tân Cảng" data-price="10000">Tân Cảng</option>
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label><b>2. Giá Vé (VND):</b></label>
+                <input type="number" name="price" id="price" class="form-control" value="15000" readonly />
+            </div>
+
+            <div class="form-group mb-4">
+                <label><b>3. Phương Thức Thanh Toán:</b></label><br />
+                <input type="radio" name="paymentMethod" value="Credit Card" required /> Thẻ Tín Dụng<br />
+                <input type="radio" name="paymentMethod" value="QR Code" required /> Ví Điện Tử (Momo/VNPay)
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg">XÁC NHẬN THANH TOÁN</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Tự động đổi giá tiền khi chọn trạm
+    function updatePrice() {
+        var select = document.getElementById("destination");
+        var price = select.options[select.selectedIndex].getAttribute("data-price");
+        document.getElementById("price").value = price;
+    }
+</script>
